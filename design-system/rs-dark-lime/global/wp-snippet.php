@@ -13,6 +13,7 @@ add_filter( 'rocket_rucss_inline_content_exclusions', function ( $list ) {
 	$list[] = '.rs-waf{';
 	$list[] = '.rs-ct{';
 	$list[] = '.rs-b{';
+	$list[] = 'rs-uw-pos:';
 	$list[] = 'rs-skin:';
 	return $list;
 } );
@@ -25,6 +26,13 @@ function rs_global_chrome_skip() {
 	}
 	return false;
 }
+add_action( 'wp_head', function () {
+	if ( is_admin() || isset( $_GET['elementor-preview'] ) ) {
+		return;
+	}
+	echo '<style id="rs-uw-pos">/* rs-uw-pos: UserWay button bottom-left on every screen. UserWay pins top inline with !important, so it is moved with translate, which it does not set. */.userway_buttons_wrapper:not(.rs-uw){translate:0 calc(50vh - 45px - env(safe-area-inset-bottom))!important;translate:0 calc(50dvh - 45px - env(safe-area-inset-bottom))!important}@media (max-width:767px){.userway_buttons_wrapper:not(.rs-uw){translate:0 calc(50vh - 34px - env(safe-area-inset-bottom))!important;translate:0 calc(50dvh - 34px - env(safe-area-inset-bottom))!important}}</style>' . "
+";
+}, 99 );
 add_action( 'wp_head', function () {
 	if ( rs_global_chrome_skip() || ! is_page( 25949 ) ) {
 		return;
