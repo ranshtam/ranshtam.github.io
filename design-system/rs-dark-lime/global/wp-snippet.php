@@ -30,7 +30,7 @@ add_action( 'wp_head', function () {
 	if ( is_admin() || isset( $_GET['elementor-preview'] ) ) {
 		return;
 	}
-	echo '<style id="rs-uw-pos">/* rs-uw-pos: UserWay button bottom-left on every screen. UserWay pins top inline with !important, so it is moved with translate, which it does not set. */.userway_buttons_wrapper:not(.rs-uw){translate:0 calc(50vh - 45px - env(safe-area-inset-bottom))!important;translate:0 calc(50dvh - 45px - env(safe-area-inset-bottom))!important}@media (max-width:767px){.userway_buttons_wrapper:not(.rs-uw){translate:0 calc(50vh - 34px - env(safe-area-inset-bottom))!important;translate:0 calc(50dvh - 34px - env(safe-area-inset-bottom))!important}}</style>' . "
+	echo '<style id="rs-uw-pos">/* rs-uw-pos: UserWay button bottom-left on every screen. UserWay pins top inline with !important, so it is moved with translate, which it does not set. */.userway_buttons_wrapper{translate:0 calc(50vh - 45px - env(safe-area-inset-bottom))!important;translate:0 calc(50dvh - 45px - env(safe-area-inset-bottom))!important;transition:opacity .2s ease}.userway_buttons_wrapper .uai{border-radius:50%!important;box-shadow:0 0 0 1px rgba(202,252,1,.4),0 6px 16px rgba(0,0,0,.35)!important}html:has(.rs-hd.is-open) .userway_buttons_wrapper{opacity:0;pointer-events:none}@media (max-width:767px){.userway_buttons_wrapper{translate:0 calc(50vh - 32px - env(safe-area-inset-bottom))!important;translate:0 calc(50dvh - 32px - env(safe-area-inset-bottom))!important;scale:.875!important;transform-origin:left bottom!important}}</style>' . "
 ";
 }, 99 );
 add_action( 'wp_head', function () {
