@@ -34,6 +34,30 @@ rules = [
     C + ' a.elementor-button[href*="/category/"]{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.26)!important}',
     C + ' a.elementor-button[href*="/category/"] span{color:#fff!important}',
 ]
+PC = 'body.single-post .elementor-widget-theme-post-content'
+TX = ':is(' + PC + ' .rs-guide,' + PC + ' > .elementor-widget-container,' + PC + ')'
+rules += [
+    # ---- long-form readability: bigger type, looser leading, a measure of about 70 characters
+    PC + ' :is(p,li,td,th,dd,blockquote){font-size:18px!important;line-height:1.8!important}',
+    PC + ' :is(p,li,dd):not(.rs-toc *){color:#dfe3d2!important}',
+    TX + ' > :is(p,ul,ol,h2,h3,h4,blockquote,dl){max-width:66ch}',
+    TX + ' > p{margin-bottom:1.15em!important}',
+    PC + ' li{margin-bottom:.5em}',
+    PC + ' :is(td,th){font-size:16px!important;line-height:1.6!important}',
+    PC + ' h2{scroll-margin-top:100px}',
+    '@media (max-width:767px){' + PC + ' :is(p,li,dd,blockquote){font-size:17px!important;line-height:1.75!important}' + PC + ' :is(td,th){font-size:13px!important;line-height:1.5!important}' + PC + ' table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}',
+    # ---- table of contents (built by script from the h2 headings)
+    '.rs-toc{max-width:66ch;margin:8px 0 34px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.13)}',
+    '.rs-toc summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;font-family:Talent,Arial,sans-serif;font-size:16px;font-weight:700;color:#fff}',
+    '.rs-toc summary::-webkit-details-marker{display:none}',
+    '.rs-toc summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:18px;font-weight:400;line-height:1}',
+    '.rs-toc[open] summary::after{content:"\\2212";background:#CAFC01;border-color:#CAFC01;color:#101400}',
+    PC + ' .rs-toc ol{list-style:none;margin:0!important;padding:0 20px 18px!important;counter-reset:t;display:flex;flex-direction:column;gap:2px;max-width:none}',
+    PC + ' .rs-toc li{counter-increment:t;margin:0!important;font-size:16px!important;line-height:1.5!important}',
+    'body.single-post.single-post .elementor-widget-theme-post-content .rs-toc a,body.single-post.single-post .elementor-widget-theme-post-content .rs-toc a:visited{display:flex;gap:12px;padding:8px 0;color:#dfe3d2!important;text-decoration:none!important;border:0!important;background:none!important;font-weight:500}',
+    PC + ' .rs-toc a::before{content:counter(t,decimal-leading-zero);flex:none;color:#CAFC01;font-size:13px;font-weight:700;letter-spacing:.04em;padding-top:3px;direction:ltr}',
+    'body.single-post.single-post .elementor-widget-theme-post-content .rs-toc a:hover{color:#CAFC01!important}',
+]
 css = '\n'.join(rules) + '\n'
 open('skin2.css', 'w', encoding='utf8').write(css)
 print('skin2 bytes', len(css))

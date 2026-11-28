@@ -29,3 +29,21 @@ body:is(.single-post,.post-type-archive-projects,.category,.tag,.search,.page-id
 body:is(.single-post,.post-type-archive-projects,.category,.tag,.search,.page-id-24531,.page-id-24385,.page-id-24272,.page-id-21338) :is([data-elementor-type="wp-page"],.elementor-location-single,.elementor-location-archive) .elementor-widget-button a.elementor-button[class]:not(.rs-x){transition:background .2s,border-color .2s,color .2s}
 body:is(.single-post,.post-type-archive-projects,.category,.tag,.search,.page-id-24531,.page-id-24385,.page-id-24272,.page-id-21338) :is([data-elementor-type="wp-page"],.elementor-location-single,.elementor-location-archive) a.elementor-button[href*="/category/"]{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.26)!important}
 body:is(.single-post,.post-type-archive-projects,.category,.tag,.search,.page-id-24531,.page-id-24385,.page-id-24272,.page-id-21338) :is([data-elementor-type="wp-page"],.elementor-location-single,.elementor-location-archive) a.elementor-button[href*="/category/"] span{color:#fff!important}
+body.single-post .elementor-widget-theme-post-content :is(p,li,td,th,dd,blockquote){font-size:18px!important;line-height:1.8!important}
+body.single-post .elementor-widget-theme-post-content :is(p,li,dd):not(.rs-toc *){color:#dfe3d2!important}
+:is(body.single-post .elementor-widget-theme-post-content .rs-guide,body.single-post .elementor-widget-theme-post-content > .elementor-widget-container,body.single-post .elementor-widget-theme-post-content) > :is(p,ul,ol,h2,h3,h4,blockquote,dl){max-width:66ch}
+:is(body.single-post .elementor-widget-theme-post-content .rs-guide,body.single-post .elementor-widget-theme-post-content > .elementor-widget-container,body.single-post .elementor-widget-theme-post-content) > p{margin-bottom:1.15em!important}
+body.single-post .elementor-widget-theme-post-content li{margin-bottom:.5em}
+body.single-post .elementor-widget-theme-post-content :is(td,th){font-size:16px!important;line-height:1.6!important}
+body.single-post .elementor-widget-theme-post-content h2{scroll-margin-top:100px}
+@media (max-width:767px){body.single-post .elementor-widget-theme-post-content :is(p,li,dd,blockquote){font-size:17px!important;line-height:1.75!important}body.single-post .elementor-widget-theme-post-content :is(td,th){font-size:13px!important;line-height:1.5!important}body.single-post .elementor-widget-theme-post-content table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+.rs-toc{max-width:66ch;margin:8px 0 34px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.13)}
+.rs-toc summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;font-family:Talent,Arial,sans-serif;font-size:16px;font-weight:700;color:#fff}
+.rs-toc summary::-webkit-details-marker{display:none}
+.rs-toc summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:18px;font-weight:400;line-height:1}
+.rs-toc[open] summary::after{content:"\2212";background:#CAFC01;border-color:#CAFC01;color:#101400}
+body.single-post .elementor-widget-theme-post-content .rs-toc ol{list-style:none;margin:0!important;padding:0 20px 18px!important;counter-reset:t;display:flex;flex-direction:column;gap:2px;max-width:none}
+body.single-post .elementor-widget-theme-post-content .rs-toc li{counter-increment:t;margin:0!important;font-size:16px!important;line-height:1.5!important}
+body.single-post.single-post .elementor-widget-theme-post-content .rs-toc a,body.single-post.single-post .elementor-widget-theme-post-content .rs-toc a:visited{display:flex;gap:12px;padding:8px 0;color:#dfe3d2!important;text-decoration:none!important;border:0!important;background:none!important;font-weight:500}
+body.single-post .elementor-widget-theme-post-content .rs-toc a::before{content:counter(t,decimal-leading-zero);flex:none;color:#CAFC01;font-size:13px;font-weight:700;letter-spacing:.04em;padding-top:3px;direction:ltr}
+body.single-post.single-post .elementor-widget-theme-post-content .rs-toc a:hover{color:#CAFC01!important}

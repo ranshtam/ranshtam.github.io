@@ -58,6 +58,8 @@ add_filter( 'rocket_rucss_inline_content_exclusions', function ( $list ) {
 	$list[] = '.rs-b{';
 	$list[] = 'rs-uw-pos:';
 	$list[] = '.rs-rm{';
+	$list[] = '.rs-rel{';
+	$list[] = '.rs-toc{';
 	$list[] = 'rs-skin:';
 	return $list;
 } );
@@ -157,6 +159,61 @@ add_action( 'elementor/page_templates/canvas/after_content', function () {
 @@FOOTER@@
 RS_HTML_9X;
 }, 50 );
+/* Related posts on service pages, a store-service pointer on store projects, a projects link on the thank-you page, and a table of contents on long posts. */
+add_action( 'wp_head', function () {
+	if ( rs_global_chrome_skip() ) {
+		return;
+	}
+	if ( ! ( is_page( array( 25949, 25384, 25919 ) ) || is_singular( 'projects' ) ) ) {
+		return;
+	}
+	echo <<<'RS_HTML_9X'
+<style id="rs-rel">.rs-rel{background:#101400;padding:10px 0 80px;font-family:Talent,"Segoe UI",Arial,sans-serif;direction:rtl}.rs-rel *{box-sizing:border-box}.rs-rel__in{max-width:1240px;margin:0 auto;padding:0 40px}.rs-rel h2.rs-rel__h{font-family:"Nostela FS",Talent,sans-serif;font-weight:500;font-size:clamp(22px,2.3vw,32px);line-height:1.2;color:#fff;margin:0 0 26px;padding:0;text-align:center}.rs-rel__g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.rs-rel a.rs-rel__c,.rs-rel a.rs-rel__c:visited{display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:150px;padding:24px 24px 22px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.13);color:#fff;text-decoration:none;font-size:18px;font-weight:700;line-height:1.45;transition:transform .25s,border-color .25s}.rs-rel a.rs-rel__c:hover{transform:translateY(-4px);border-color:rgba(202,252,1,.5);color:#fff}.rs-rel__m{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#CAFC01}.rs-rel__m svg{width:15px;height:15px}.rs-rel--one .rs-rel__in{max-width:900px}.rs-rel--one .rs-rel__box{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:28px 32px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.02));border:1px solid rgba(202,252,1,.35)}.rs-rel--one p{margin:0;font-size:19px;font-weight:700;color:#fff;line-height:1.4}.rs-rel--one p span{display:block;margin-top:6px;font-size:16px;font-weight:400;color:#c9cdbb}.rs-rel a.rs-rel__b,.rs-rel a.rs-rel__b:visited{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 26px;border-radius:999px;background:linear-gradient(180deg,#e6ff5c,#CAFC01);color:#101400;font-size:16px;font-weight:700;text-decoration:none;box-shadow:0 4px 0 #7f9d00,0 14px 26px rgba(202,252,1,.2)}.rs-rel__b svg{width:16px;height:16px}body.single-projects{background:#101400}@media (max-width:767px){.rs-rel{padding:0 0 52px}.rs-rel__in{padding:0 16px}.rs-rel__g{grid-template-columns:1fr;gap:12px}.rs-rel a.rs-rel__c{min-height:0;font-size:17px;padding:20px}.rs-rel--one .rs-rel__box{padding:22px 20px}}</style>
+RS_HTML_9X;
+	echo "\n";
+}, 99 );
+add_action( 'elementor/theme/before_do_footer', function () {
+	if ( rs_global_chrome_skip() ) {
+		return;
+	}
+	if ( is_page( 25949 ) ) {
+		echo <<<'RS_HTML_9X'
+<div class="rs-rel" dir="rtl"><div class="rs-rel__in"><h2 class="rs-rel__h">כדאי לקרוא</h2><div class="rs-rel__g"><a class="rs-rel__c" href="https://ranshtam.com/%d7%90%d7%99%d7%9a-%d7%9c%d7%a9%d7%a4%d7%a8-%d7%94%d7%9e%d7%a8%d7%95%d7%aa-%d7%9c%d7%90%d7%aa%d7%a8%d7%99-%d7%90%d7%99%d7%a7%d7%95%d7%9e%d7%a8%d7%a1-%d7%9e%d7%93%d7%a8%d7%99%d7%9a-%d7%9e%d7%a2%d7%a9/"><span>איך לשפר המרות בחנות ווקומרס: מדריך מעשי לחנויות בישראל</span><span class="rs-rel__m">לקריאת המאמר<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="rs-rel__c" href="https://ranshtam.com/5-%d7%98%d7%99%d7%a4%d7%99%d7%9d-%d7%9c%d7%99%d7%a6%d7%99%d7%a8%d7%aa-%d7%97%d7%95%d7%95%d7%99%d7%aa-ux-ui-%d7%9e%d7%95%d7%a9%d7%9c%d7%9e%d7%aa-%d7%9c%d7%a2%d7%99%d7%a6%d7%95%d7%91-%d7%90%d7%aa%d7%a8/"><span>UX/UI לאתרים: 10 עקרונות מעשיים לאתר שנוח להשתמש בו</span><span class="rs-rel__m">לקריאת המאמר<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="rs-rel__c" href="https://ranshtam.com/%d7%94%d7%9e%d7%93%d7%a8%d7%99%d7%9a-%d7%94%d7%9e%d7%9c%d7%90-%d7%9c%d7%91%d7%a0%d7%99%d7%99%d7%aa-%d7%90%d7%aa%d7%a8%d7%99%d7%9d-%d7%9e%d7%a7%d7%a6%d7%95%d7%a2%d7%99%d7%99%d7%9d-%d7%9c%d7%a6%d7%9e/"><span>איך בונים אתר לעסק ב-2026, המדריך המעשי</span><span class="rs-rel__m">לקריאת המאמר<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div></div>
+RS_HTML_9X;
+	}
+	if ( is_page( 25384 ) ) {
+		echo <<<'RS_HTML_9X'
+<div class="rs-rel" dir="rtl"><div class="rs-rel__in"><h2 class="rs-rel__h">כדאי לקרוא</h2><div class="rs-rel__g"><a class="rs-rel__c" href="https://ranshtam.com/%d7%94%d7%9e%d7%93%d7%a8%d7%99%d7%9a-%d7%94%d7%9e%d7%9c%d7%90-%d7%9c%d7%aa%d7%97%d7%96%d7%95%d7%a7%d7%aa-%d7%90%d7%aa%d7%a8%d7%99-%d7%95%d7%95%d7%a8%d7%93%d7%a4%d7%a8%d7%a1-%d7%9c%d7%a9%d7%99%d7%a4/"><span>תחזוקת אתר וורדפרס: הצ&#x27;קליסט המלא לשבוע, לחודש ולרבעון</span><span class="rs-rel__m">לקריאת המאמר<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="rs-rel__c" href="https://ranshtam.com/why-wordpress-sites-get-hacked/"><span>למה אתר וורדפרס נפרץ ב-2026: הזנחה, לא מזל רע</span><span class="rs-rel__m">לקריאת המאמר<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="rs-rel__c" href="https://ranshtam.com/wordpress-plugin-updates/"><span>עדכון תוספים בוורדפרס: איך מעדכנים בלי לשבור את האתר</span><span class="rs-rel__m">לקריאת המאמר<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div></div>
+RS_HTML_9X;
+	}
+	if ( is_page( 25919 ) ) {
+		echo <<<'RS_HTML_9X'
+<div class="rs-rel" dir="rtl"><div class="rs-rel__in"><h2 class="rs-rel__h">כדאי לקרוא</h2><div class="rs-rel__g"><a class="rs-rel__c" href="https://ranshtam.com/%d7%94%d7%9e%d7%93%d7%a8%d7%99%d7%9a-%d7%94%d7%9e%d7%9c%d7%90-%d7%9c%d7%a4%d7%99%d7%aa%d7%95%d7%97-%d7%aa%d7%95%d7%a1%d7%a4%d7%99%d7%9d-%d7%9c%d7%95%d7%95%d7%a8%d7%93%d7%a4%d7%a8%d7%a1-%d7%9e%d7%90/"><span>איך לבנות תוסף וורדפרס, מדריך מעשי למפתחים ל-2026</span><span class="rs-rel__m">לקריאת המאמר<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="rs-rel__c" href="https://ranshtam.com/wordpress-plugin-updates/"><span>עדכון תוספים בוורדפרס: איך מעדכנים בלי לשבור את האתר</span><span class="rs-rel__m">לקריאת המאמר<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="rs-rel__c" href="https://ranshtam.com/%d7%9b%d7%99%d7%a6%d7%93-%d7%9c%d7%a9%d7%a4%d7%a8-%d7%90%d7%aa-%d7%9e%d7%94%d7%99%d7%a8%d7%95%d7%aa-%d7%90%d7%aa%d7%a8-%d7%95%d7%95%d7%a8%d7%93%d7%a4%d7%a8%d7%a1-%d7%95%d7%9c%d7%94%d7%92%d7%93%d7%99/"><span>איך לשפר את מהירות אתר וורדפרס ב-2026: 12 צעדים שעובדים</span><span class="rs-rel__m">לקריאת המאמר<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div></div>
+RS_HTML_9X;
+	}
+	if ( is_singular( 'projects' ) && has_term( 'woocommerce', 'websitetype' ) ) {
+		echo <<<'RS_HTML_9X'
+<div class="rs-rel rs-rel--one" dir="rtl"><div class="rs-rel__in"><div class="rs-rel__box"><p>רוצים חנות כזאת?<span>כך אני בונה חנויות ווקומרס, מהאפיון ועד ההזמנה הראשונה.</span></p><a class="rs-rel__b" href="https://ranshtam.com/woocommerce-store/">לדף בניית החנויות<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div></div>
+RS_HTML_9X;
+	}
+}, 3 );
+add_action( 'elementor/page_templates/canvas/after_content', function () {
+	if ( ! is_page( 21479 ) ) {
+		return;
+	}
+	echo <<<'RS_HTML_9X'
+<div class="rs-rel rs-rel--ty" dir="rtl" style="background:transparent;padding:0 0 60px;text-align:center"><a href="https://ranshtam.com/projects/" style="color:#c9cdbb;font-size:16px;text-decoration:underline;text-underline-offset:4px">בינתיים, אפשר להציץ בפרויקטים שבניתי</a></div>
+RS_HTML_9X;
+}, 20 );
+add_action( 'wp_footer', function () {
+	if ( is_admin() || ! is_singular( 'post' ) ) {
+		return;
+	}
+	echo <<<'RS_HTML_9X'
+<script nowprocket data-nowprocket="1" id="rs-toc-js">(function(){var c=document.querySelector('body.single-post .elementor-widget-theme-post-content');if(!c)return;if(c.querySelector('.rs-toc'))return;var hs=[].slice.call(c.querySelectorAll('h2')).filter(function(h){return !h.closest('.rs-toc,[class*="cta"],[class*="card"],aside');});if(hs.length<4)return;var d=document.createElement('details');d.className='rs-toc';if(window.matchMedia('(min-width:768px)').matches)d.open=true;var s=document.createElement('summary');s.textContent='במאמר הזה';d.appendChild(s);var ol=document.createElement('ol');hs.forEach(function(h,i){if(!h.id)h.id='s'+(i+1);var li=document.createElement('li'),a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent.trim();li.appendChild(a);ol.appendChild(li);});d.appendChild(ol);hs[0].parentNode.insertBefore(d,hs[0]);})();</script>
+RS_HTML_9X;
+	echo "\n";
+}, 61 );
 add_action( 'elementor/theme/before_do_header', function () {
 	if ( ! rs_global_chrome_skip() ) {
 		ob_start();
