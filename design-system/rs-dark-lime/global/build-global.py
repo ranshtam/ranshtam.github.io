@@ -120,6 +120,33 @@ add_action( 'wp_head', function () {
 	}
 }, 30 );
 /* The old Elementor header/footer templates are replaced by ours; drop their markup instead of only hiding it. */
+/* Lead and click events for Google Analytics. Pushes to dataLayer, so it works even before gtag.js has loaded. No personal data is sent. */
+add_action( 'wp_footer', function () {
+	if ( is_admin() || isset( $_GET['elementor-preview'] ) ) {
+		return;
+	}
+	echo <<<'RS_HTML_9X'
+<script nowprocket data-nowprocket="1" id="rs-ga-events">(function(){window.dataLayer=window.dataLayer||[];function g(){window.dataLayer.push(arguments);}var lastH='',lastT=0;function where(a){var m=[['.rs-hd__panel','menu'],['.rs-hd','header'],['.rs-waf','floating'],['.rs-ft','footer'],['.rs-ct','form'],['.rs-hero','hero'],['.rs-hs','hero'],['.rs-audit','audit'],['.rs-leak','funnel'],['.rs-faq','faq'],['.rs-b','sections']],i;for(i=0;i<m.length;i++){if(a.closest(m[i][0]))return m[i][1];}return 'content';}document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var a=t.closest('a');if(!a)return;var h=a.getAttribute('href')||'',p={link_location:where(a),page_path:location.pathname};var now=Date.now();if(h===lastH){if(now-lastT<1500)return;}lastH=h;lastT=now;if(/wa\.me|whatsapp\.com/i.test(h)){g('event','whatsapp_click',p);return;}if(/^tel:/i.test(h)){g('event','phone_click',p);return;}if(/#(contact|form|check)$/i.test(h)){p.link_text=(a.textContent||'').replace(/\s+/g,' ').trim().slice(0,40);g('event','cta_click',p);}},true);window.addEventListener('rs:lead',function(e){var d=e.detail||{};g('event','generate_lead',{form_location:location.pathname,interest:d.interest||''});});})();</script>
+RS_HTML_9X;
+	echo "\n";
+}, 60 );
+/* The 404 page is a canvas template with no header/footer location: give it the site header, footer and WhatsApp button. */
+add_action( 'elementor/page_templates/canvas/before_content', function () {
+	if ( ! is_404() ) {
+		return;
+	}
+	echo <<<'RS_HTML_9X'
+@@HEADER@@
+RS_HTML_9X;
+}, 5 );
+add_action( 'elementor/page_templates/canvas/after_content', function () {
+	if ( ! is_404() ) {
+		return;
+	}
+	echo <<<'RS_HTML_9X'
+@@FOOTER@@
+RS_HTML_9X;
+}, 50 );
 add_action( 'elementor/theme/before_do_header', function () {
 	if ( ! rs_global_chrome_skip() ) {
 		ob_start();

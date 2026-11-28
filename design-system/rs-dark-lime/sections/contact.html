@@ -219,7 +219,7 @@
       form.classList.add('is-busy'); var keep=gt.textContent; gt.textContent='שולח';
       function fail(t){form.classList.remove('is-busy');gt.textContent=keep;msg.textContent=t;msg.classList.add('is-on');}
       fetch('/wp-admin/admin-ajax.php',{method:'POST',body:fd,credentials:'same-origin'}).then(function(r){return r.json();}).then(function(j){
-        if(j.success){form.classList.remove('is-busy');body.classList.add('is-done');prog.style.setProperty('--pg','1');sec.scrollIntoView({block:'center',behavior:red?'auto':'smooth'});var ru=((j.data||{}).data||{}).redirect_url;if(ru){setTimeout(function(){window.location.href=ru;},1400);}return;}
+        if(j.success){form.classList.remove('is-busy');body.classList.add('is-done');try{window.dispatchEvent(new CustomEvent('rs:lead',{detail:{interest:interest()}}));}catch(ev){}prog.style.setProperty('--pg','1');sec.scrollIntoView({block:'center',behavior:red?'auto':'smooth'});var ru=((j.data||{}).data||{}).redirect_url;if(ru){setTimeout(function(){window.location.href=ru;},1400);}return;}
         var er=(j.data?j.data.errors:null)||{},any=false,map={phone:'צריך מספר טלפון תקין, ספרות בלבד',email:'צריך כתובת מייל תקינה',field_0852e48:'x'};
         Object.keys(er).forEach(function(k){if(!k)return;if(setErr(k,map[k]||er[k]))any=true;});
         fail(any?'יש שדה שצריך לתקן.':'השליחה לא הצליחה. אפשר לנסות שוב או לכתוב לי בוואטסאפ.');
