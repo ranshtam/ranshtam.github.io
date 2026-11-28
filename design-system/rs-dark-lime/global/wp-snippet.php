@@ -6,6 +6,12 @@
  * To roll back: deactivate this snippet. Nothing else was changed.
  */
 /* WP Rocket "Remove Unused CSS" strips inline <style> blocks and serves CSS it stored earlier; keep ours. */
+/* Keep the Rav Messer partner form stylesheet out of Remove Unused CSS: its state classes are added by script. */
+add_filter( 'rocket_rucss_external_exclusions', function ( $list ) {
+	$list   = (array) $list;
+	$list[] = 'welcome.responder.live';
+	return $list;
+} );
 add_filter( 'rocket_rucss_inline_content_exclusions', function ( $list ) {
 	$list   = (array) $list;
 	$list[] = '.rs-hd{';
@@ -14,6 +20,7 @@ add_filter( 'rocket_rucss_inline_content_exclusions', function ( $list ) {
 	$list[] = '.rs-ct{';
 	$list[] = '.rs-b{';
 	$list[] = 'rs-uw-pos:';
+	$list[] = '.rs-rm{';
 	$list[] = 'rs-skin:';
 	return $list;
 } );
