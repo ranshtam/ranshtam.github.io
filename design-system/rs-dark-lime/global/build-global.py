@@ -63,6 +63,13 @@ function rs_global_chrome_skip() {
 	}
 	return false;
 }
+/* Elementor's canvas template prints the viewport tag after wp_head, i.e. after the inline CSS and the image preload. Print it first so responsive preloads pick the right image. */
+add_action( 'wp_head', function () {
+	if ( is_admin() || ! is_front_page() ) {
+		return;
+	}
+	echo '<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />' . "\n";
+}, 0 );
 add_action( 'wp_head', function () {
 	if ( is_admin() || isset( $_GET['elementor-preview'] ) ) {
 		return;
