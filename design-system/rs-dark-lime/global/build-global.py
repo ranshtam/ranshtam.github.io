@@ -98,6 +98,41 @@ add_action( 'wp_head', function () {
 </style>
 RS_HTML_9X;
 }, 99 );
+add_action( 'wp_head', function () {
+	if ( rs_global_chrome_skip() ) {
+		return;
+	}
+	if ( is_page( 25949 ) ) {
+		echo '<script type="application/ld+json" class="rs-service-ld">{"@context":"https://schema.org","@type":"Service","@id":"https://ranshtam.com/woocommerce-store/#service","name":"בניית חנות ווקומרס","serviceType":"בניית חנות ווקומרס","description":"בניית חנות ווקומרס בוורדפרס ואלמנטור. קופה קצרה, סליקה ומשלוחים שמוגדרים נכון, מהירות במובייל והדרכה לניהול עצמאי. הצעת מחיר קבועה מראש.","url":"https://ranshtam.com/woocommerce-store/","provider":{"@id":"https://ranshtam.com/#organization"},"areaServed":{"@type":"Country","name":"Israel"}}</script>' . "\n";
+	}
+	if ( is_page( 25384 ) ) {
+		echo '<script type="application/ld+json" class="rs-service-ld">{"@context":"https://schema.org","@type":"Service","@id":"https://ranshtam.com/wp-maintenance/#service","name":"תחזוקת אתר וורדפרס","serviceType":"תחזוקת אתר וורדפרס","description":"תחזוקת אתר וורדפרס במחיר חודשי קבוע: אחסון מהיר, גיבויים, עדכונים עם בדיקה, ניטור אבטחה ורישיונות Pro כלולים. מ־490 ₪ לחודש, מענה תוך יום עסקים.","url":"https://ranshtam.com/wp-maintenance/","provider":{"@id":"https://ranshtam.com/#organization"},"areaServed":{"@type":"Country","name":"Israel"},"offers":[{"@type":"Offer","name":"תחזוקה","url":"https://ranshtam.com/wp-maintenance/#packages","price":"490","priceCurrency":"ILS","priceSpecification":{"@type":"UnitPriceSpecification","price":"490","priceCurrency":"ILS","unitText":"חודש","valueAddedTaxIncluded":true}},{"@type":"Offer","name":"ניהול אתר","url":"https://ranshtam.com/wp-maintenance/#packages","price":"990","priceCurrency":"ILS","priceSpecification":{"@type":"UnitPriceSpecification","price":"990","priceCurrency":"ILS","unitText":"חודש","valueAddedTaxIncluded":true}}]}</script>' . "\n";
+	}
+	if ( is_page( 25919 ) ) {
+		echo '<script type="application/ld+json" class="rs-service-ld">{"@context":"https://schema.org","@type":"Service","@id":"https://ranshtam.com/wordpress-plugin-development/#service","name":"פיתוח תוספים לוורדפרס","serviceType":"פיתוח תוספים לוורדפרס","description":"פיתוח תוספים לוורדפרס ולווקומרס, שנבנים בדיוק לפי הצורך של העסק. קוד נקי ומאובטח, חיבור למערכות חיצוניות ומחיר קבוע מראש אחרי אפיון.","url":"https://ranshtam.com/wordpress-plugin-development/","provider":{"@id":"https://ranshtam.com/#organization"},"areaServed":{"@type":"Country","name":"Israel"}}</script>' . "\n";
+	}
+}, 30 );
+/* The old Elementor header/footer templates are replaced by ours; drop their markup instead of only hiding it. */
+add_action( 'elementor/theme/before_do_header', function () {
+	if ( ! rs_global_chrome_skip() ) {
+		ob_start();
+	}
+}, 999 );
+add_action( 'elementor/theme/after_do_header', function () {
+	if ( ! rs_global_chrome_skip() ) {
+		ob_end_clean();
+	}
+}, 0 );
+add_action( 'elementor/theme/before_do_footer', function () {
+	if ( ! rs_global_chrome_skip() ) {
+		ob_start();
+	}
+}, 999 );
+add_action( 'elementor/theme/after_do_footer', function () {
+	if ( ! rs_global_chrome_skip() ) {
+		ob_end_clean();
+	}
+}, 0 );
 add_action( 'elementor/theme/before_do_header', function () {
 	if ( rs_global_chrome_skip() ) {
 		return;
