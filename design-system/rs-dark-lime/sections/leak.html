@@ -227,7 +227,7 @@
         if(cur<3){g=gap(cur);m=(g[0]+g[1])/2;tz=1.8;tx=CX+FL[cur].sd*half(m)*.62;ty=m+6;}
       } else if(!reduce){
         for(k=2;k>=0;k--){if(closed(k)<1)cur=k;}
-        if(P<.04)cur=3;
+        if(P<.14)cur=3;
         if(cur<3){g=gap(cur);m=(g[0]+g[1])/2;tz=DZ;tx=CX+FL[cur].sd*half(m)*.5;ty=m+6;tx=Math.max(LW/2/tz,Math.min(LW-LW/2/tz,tx));ty=Math.max(LH/2/tz,Math.min(LH-LH/2/tz,ty));}
       }
       e=Math.min(1,dt*3.2); Z+=(tz-Z)*e; KX+=(tx-KX)*e; KY+=(ty-KY)*e; if((Z>1.015)!==ZM){ZM=Z>1.015;cv.classList.toggle('is-z',ZM);}
