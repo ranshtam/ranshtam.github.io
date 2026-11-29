@@ -30,7 +30,7 @@
     var bub=w.querySelector('.rs-waf__bub'), x=w.querySelector('.rs-waf__x'), seen=false;
     try{seen=sessionStorage.getItem('rsWafSeen')==='1';}catch(e){}
     function close(){bub.classList.remove('is-on');try{sessionStorage.setItem('rsWafSeen','1');}catch(e){}}
-    if(!seen){setTimeout(function(){if(!w.classList.contains('is-off'))bub.classList.add('is-on');setTimeout(close,9000);},6000);}
+    if(!seen){setTimeout(function(){if(!w.classList.contains('is-off'))bub.classList.add('is-on');setTimeout(close,9000);var mq=window.matchMedia?window.matchMedia('(max-width:980px)').matches:false;if(mq){var y0=window.pageYOffset,sc=function(){if(Math.abs(window.pageYOffset-y0)>250){close();window.removeEventListener('scroll',sc);}};window.addEventListener('scroll',sc,{passive:true});}},6000);}
     x.addEventListener('click',close);
     /* Small screens: step aside while a form is on screen, so the button never covers a field. */
     if('IntersectionObserver' in window){

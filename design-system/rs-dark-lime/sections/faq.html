@@ -6,8 +6,9 @@
     .rs-faq__in{max-width:860px;margin:0 auto;padding:0 24px}
     .rs-faq__head{text-align:center;margin-bottom:40px}
     .rs-faq .rs-faq__k{font-size:14px;font-weight:600;letter-spacing:.04em;color:#CAFC01;margin:0 0 14px}
-    .rs-faq h2.rs-faq__h{font-family:var(--nos);font-weight:900;font-size:clamp(26px,2.9vw,42px);line-height:1.12;color:#fff;margin:0;padding:0}
+    .rs-faq h2.rs-faq__h{font-family:var(--nos);font-weight:900;font-size:clamp(26px,2.9vw,42px);line-height:1.12;color:#fff;margin:0;padding:0;text-wrap:balance}
     .rs-faq h2.rs-faq__h em{font-style:normal;color:#CAFC01}
+    @media (min-width:981px){.rs-faq h2.rs-faq__h{text-wrap:wrap}.rs-faq h2.rs-faq__h em{display:inline-block}}
     .rs-faq__list{display:grid;gap:12px}
     .rs-faq__q{border-radius:20px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));transition:border-color .3s,background .3s,box-shadow .3s;opacity:0;transform:translateY(16px)}
     .rs-faq.is-in .rs-faq__q{opacity:1;transform:none;transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s,box-shadow .3s}
