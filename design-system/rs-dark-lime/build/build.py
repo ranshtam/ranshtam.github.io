@@ -98,7 +98,7 @@ def _grp(txt,cls):
     return ('<span class="%s">%s</span>'%(cls,h)) if cls else h
 s=sub1(r'<p class="rs-hero__sub">.*?</p>','<p class="rs-hero__sub">'+' '.join(_grp(t,c) for t,c in SUBP)+'</p>',s)
 s=sub1(r'\s*<p class="rs-hero__note">.*?</p>','',s)
-s=open('header.html',encoding='utf8').read().rstrip()+'\n<div id="content" tabindex="-1" class="rs-skip-target"></div>\n'+s.lstrip()
+s=open('header.html',encoding='utf8').read().rstrip()+'\n'+s.lstrip()
 s=s.rstrip()+'\n'+open('leak.html',encoding='utf8').read()
 s=s.rstrip()+'\n'+open('audit.html',encoding='utf8').read()
 import subprocess as _sp
@@ -115,7 +115,7 @@ def _collapse(h):
     for i in range(0,len(parts),2): parts[i]=re.sub(r'>\s*\n\s*<','><',parts[i])
     return ''.join(parts)
 assert s.count('<section class="rs-hero"')==1 and s.count('<footer')==1
-s=s.replace('<section class="rs-hero"','<main class="rs-main"><section class="rs-hero"',1).replace('<footer','</main><footer',1)
+s=s.replace('<section class="rs-hero"','<div class="rs-main" role="main"><div id="content" tabindex="-1" class="rs-skip-target"></div><section class="rs-hero"',1).replace('<footer','</div><footer',1)
 s=_collapse(s)
 s=re.sub(r'\n\s*\n+','\n',s)
 assert '&&' not in s[s.index('<script'):]
