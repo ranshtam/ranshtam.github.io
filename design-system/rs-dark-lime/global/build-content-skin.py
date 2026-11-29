@@ -59,6 +59,12 @@ rules += [
     'body.single-post.single-post .elementor-widget-theme-post-content .rs-toc a:hover{color:#CAFC01!important}',
 ]
 rules += ['body.page-id-24531 [data-elementor-type="wp-page"] p a:not([class*="button"]){text-decoration:underline!important;text-underline-offset:3px}']
+rules += [
+    PC + ' .rs-hire{max-width:66ch;margin:10px 0 34px;padding:22px 24px;border-radius:18px;background:radial-gradient(80% 140% at 100% 0,rgba(202,252,1,.14),rgba(202,252,1,0) 60%),linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.02));border:1px solid rgba(202,252,1,.4)}',
+    PC + ' .rs-hire p.rs-hire__t{margin:0!important;font-size:19px!important;line-height:1.4!important;font-weight:700;color:#fff!important}',
+    PC + ' .rs-hire p.rs-hire__p{margin:6px 0 16px!important;font-size:16px!important;line-height:1.6!important}',
+    'body.single-post.single-post .elementor-widget-theme-post-content .rs-hire a.rs-hire__b,body.single-post.single-post .elementor-widget-theme-post-content .rs-hire a.rs-hire__b:visited{display:inline-flex;align-items:center;height:46px;padding:0 24px;border-radius:999px;background:linear-gradient(180deg,#e6ff5c,#CAFC01)!important;color:#101400!important;font-size:15.5px;font-weight:700;text-decoration:none!important;border:0!important;box-shadow:0 4px 0 #7f9d00}',
+]
 css = '\n'.join(rules) + '\n'
 open('skin2.css', 'w', encoding='utf8').write(css)
 print('skin2 bytes', len(css))
