@@ -116,6 +116,8 @@ def _collapse(h):
     return ''.join(parts)
 assert s.count('<section class="rs-hero"')==1 and s.count('<footer')==1
 s=s.replace('<section class="rs-hero"','<div class="rs-main" role="main"><div id="content" tabindex="-1" class="rs-skip-target"></div><section class="rs-hero"',1).replace('<footer','</div><footer',1)
+assert s.count('.rs-hero__me{pointer-events:none}')==1
+s=s.replace('.rs-hero__me{pointer-events:none}','.rs-hero__me{pointer-events:none}.rs-hero .rs-hero__me{translate:none!important}',1)
 s=_collapse(s)
 s=re.sub(r'\n\s*\n+','\n',s)
 assert '&&' not in s[s.index('<script'):]

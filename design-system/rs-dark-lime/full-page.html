@@ -225,7 +225,7 @@
     /* stage: portrait, blurred lime disc behind it */
     .rs-hero__stage{position:relative;align-self:stretch;min-height:660px;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}
     .rs-hero__stage.is-drag{cursor:grabbing}
-    .rs-hero__me{pointer-events:none}
+    .rs-hero__me{pointer-events:none}.rs-hero .rs-hero__me{translate:none!important}
     .rs-hero__me{position:absolute;bottom:0;left:50%;height:100%;max-height:690px;width:auto;z-index:2;transform:translateX(-46%);translate:calc(var(--mx)*12px) calc(var(--my)*6px - 36px*var(--p,0));filter:drop-shadow(0 30px 50px rgba(0,0,0,.55));-webkit-mask-image:linear-gradient(#000 86%,transparent);mask-image:linear-gradient(#000 86%,transparent);animation:rs-rise .9s .1s cubic-bezier(.2,.7,.2,1) backwards}
         @keyframes rs-letter{from{opacity:0;transform:translateY(26px);filter:blur(10px)}}
     @keyframes rs-word{from{opacity:0;transform:translateY(16px);filter:blur(7px)}}
