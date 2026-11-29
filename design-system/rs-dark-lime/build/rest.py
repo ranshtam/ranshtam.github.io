@@ -39,6 +39,14 @@ html='''<div class="rs-b" dir="rtl">
     .rs-svc li svg{flex:none;width:17px;height:17px;margin-top:3px;color:#CAFC01}
     .rs-svc__tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
     .rs-svc__tags span{padding:6px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.16);font-size:13px;color:#c9cdbb}
+    .rs-b #services .rs-svc{background:#fff;border-color:rgba(16,20,0,.08);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+    .rs-b #services .rs-svc:hover{border-color:rgba(16,20,0,.3)}
+    .rs-b #services .rs-svc::before{display:none}
+    .rs-b #services .rs-svc h3{color:#101400}
+    .rs-b #services .rs-svc p{color:#4a4e3c}
+    .rs-b #services .rs-svc li{color:#101400}
+    .rs-b #services .rs-svc li svg{color:#4b5a00}
+    .rs-b #services .rs-svc__tags span{border-color:rgba(16,20,0,.18);color:#4a4e3c}
     .rs-rev__w{min-height:260px}
     .rs-b #reviews .ti-widget .ti-review-item .ti-inner{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03))!important;background-color:transparent!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:20px!important;box-shadow:0 18px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.1)!important}
     .rs-b #reviews .ti-widget .ti-review-item .ti-inner::before,.rs-b #reviews .ti-widget .ti-review-item .ti-inner::after{display:none!important}
@@ -135,7 +143,7 @@ html='''<div class="rs-b" dir="rtl">
     .rs-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:34px;border-radius:20px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
     .rs-stat{padding:26px 20px;text-align:center;border-inline-start:1px solid rgba(255,255,255,.12)}
     .rs-stat:first-child{border-inline-start:0}
-    .rs-stat b{display:flex;align-items:baseline;gap:3px;direction:ltr;justify-content:center;font-family:var(--nos);font-weight:900;font-size:clamp(34px,3.6vw,52px);line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+    .rs-stat b{display:flex;align-items:baseline;gap:0;letter-spacing:-.02em;direction:ltr;justify-content:center;font-family:var(--nos);font-weight:900;font-size:clamp(34px,3.6vw,52px);line-height:1;color:#fff;font-variant-numeric:proportional-nums;font-feature-settings:"tnum" 0,"pnum" 1}
     .rs-stat b i{font-style:normal;color:#CAFC01;font-size:.62em}
     .rs-stat small{display:block;margin-top:10px;font-size:14.5px;color:#9aa08a}
     .rs-tools{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:22px 0 0;padding:0}
@@ -185,7 +193,7 @@ html='''<div class="rs-b" dir="rtl">
     @media (prefers-reduced-motion:reduce){.rs-b [data-rv]{opacity:1;transform:none;transition:none}.rs-b .rs-jst__c,.rs-b .rs-jst__i .d,.rs-b .rs-jst::before{transition:none}}
   </style>
   <section class="rs-b__sec" id="services" aria-label="שירותים לחנויות"><div class="rs-b__in">
-    <div class="rs-b__head" data-rv><p class="rs-b__k">מה אני עושה</p><h2 class="rs-b__h">שני שירותים, מטרה אחת. <em>חנות שמוכרת.</em></h2></div>
+    <div class="rs-b__head" data-rv><h2 class="rs-b__h">שני שירותים, מטרה אחת. <em>חנות שמוכרת.</em></h2></div>
     <div class="rs-svcs">@@svc1@@@@svc2@@</div>
   </div></section>
   <section class="rs-b__sec" id="reviews" aria-label="ביקורות"><div class="rs-b__in">
@@ -193,17 +201,17 @@ html='''<div class="rs-b" dir="rtl">
     <div class="rs-rev__w"><script defer async src="https://cdn.trustindex.io/loader.js?b78eacc81a23226b3d36c1aff4a"></script></div>
   </div></section>
   <section class="rs-b__sec" id="projects" aria-label="פרויקטים"><div class="rs-b__in">
-    <div class="rs-b__head" data-rv><p class="rs-b__k">פרויקטים</p><h2 class="rs-b__h">חנויות <em>שבניתי.</em></h2></div>
+    <div class="rs-b__head" data-rv><h2 class="rs-b__h">חלק מהחנויות <em>שבניתי.</em></h2></div>
     <div class="rs-pjs">@@pj@@</div>
     <div class="rs-pjm" data-rv><a class="rs-pjm__b" href="https://ranshtam.com/projects/">לכל הפרויקטים<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </div></section>
   <section class="rs-b__sec" id="process" aria-label="תהליך העבודה"><div class="rs-b__in">
-    <div class="rs-b__head" data-rv><p class="rs-b__k">תהליך העבודה</p><h2 class="rs-b__h">מהשיחה הראשונה ועד <em>שהחנות באוויר.</em></h2><p class="rs-b__lead">ארבעה שלבים ברורים, בלי הפתעות בדרך. בכל רגע יודעים בדיוק איפה הפרויקט עומד.</p></div>
+    <div class="rs-b__head" data-rv><h2 class="rs-b__h">מהשיחה הראשונה ועד <em>שהחנות באוויר.</em></h2><p class="rs-b__lead">ארבעה שלבים ברורים, בלי הפתעות בדרך. בכל רגע יודעים בדיוק איפה הפרויקט עומד.</p></div>
     <div class="rs-jr"><div class="rs-jr__track" aria-hidden="true"><span class="rs-jr__fill"></span></div><canvas class="rs-jr__fx" aria-hidden="true"></canvas>@@steps@@<div class="rs-jr__end">החנות באוויר</div></div>
   </div></section>
   <section class="rs-b__sec" id="about" aria-label="קצת עלי"><div class="rs-b__in"><div class="rs-about">
     <div class="rs-about__side" data-rv><div class="rs-about__img"><img src="@@base@@rs-ran-about.webp" alt="רן שטם" width="880" height="1100" loading="lazy" decoding="async"></div><ul class="rs-tools" aria-label="כלים שאני עובד איתם"><li>WooCommerce</li><li>Shopify</li><li>WordPress</li><li>Elementor</li><li>Figma</li><li>Google SEO</li><li>Automation</li><li>Cloud Hosting</li></ul></div>
-    <div class="rs-about__txt" data-rv style="--d:1"><p class="rs-b__k">קצת עלי</p><h2 class="rs-b__h">היי, אני <em>רן שטם.</em></h2>
+    <div class="rs-about__txt" data-rv style="--d:1"><h2 class="rs-b__h">היי, אני <em>רן שטם.</em></h2>
       <p class="rs-about__hi">אבא לשניים, ומפתח אתרים מאז קצת לפני הקורונה.</p>
       <p>התחלתי בקורס שהיה כישלון חרוץ, אבל פיתוח בוורדפרס תפס אותי ולא עזב. מאז אני עוסק בבניית אתרים, והיום אני מתמחה בבניית חנויות אינטרנטיות בווקומרס ובשיפור חנויות קיימות. חוויית קנייה נעימה, ממשק נקי ופתרונות טכנולוגיים שעובדים.</p>
       <p>אני מהרצליה, ועובד עם עסקים מהשרון, מרמת השרון ומכל הארץ, וגם מחו״ל. את כל התהליך אפשר לעשות מרחוק.</p>
