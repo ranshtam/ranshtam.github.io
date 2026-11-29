@@ -527,7 +527,7 @@
       for(k=0;k<3;k++){steps[k].classList.toggle('is-cur',k===cur);steps[k].classList.toggle('is-act',P>.02?k===cur:false);}
       end.classList.toggle('is-on',P>.9);
     }
-    var VH=0,VW=0,DZ=1.3,ZM=false;
+    var VH=0,VW=0,DZ=1.45,ZM=false;
     function prog(){
       var b=sec.getBoundingClientRect(), vh=VH||window.innerHeight, p;
       p=-b.top/Math.max(1,b.height-vh);
