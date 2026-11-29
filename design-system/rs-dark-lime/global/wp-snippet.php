@@ -243,6 +243,7 @@ body.single-post .elementor-widget-theme-post-content .rs-toc li{counter-increme
 body.single-post.single-post .elementor-widget-theme-post-content .rs-toc a,body.single-post.single-post .elementor-widget-theme-post-content .rs-toc a:visited{display:flex;gap:12px;padding:8px 0;color:#dfe3d2!important;text-decoration:none!important;border:0!important;background:none!important;font-weight:500}
 body.single-post .elementor-widget-theme-post-content .rs-toc a::before{content:counter(t,decimal-leading-zero);flex:none;color:#CAFC01;font-size:13px;font-weight:700;letter-spacing:.04em;padding-top:3px;direction:ltr}
 body.single-post.single-post .elementor-widget-theme-post-content .rs-toc a:hover{color:#CAFC01!important}
+body.page-id-24531 [data-elementor-type="wp-page"] p a:not([class*="button"]){text-decoration:underline!important;text-underline-offset:3px}
 </style>
 RS_HTML_9X;
 }, 99 );
@@ -294,6 +295,8 @@ add_action( 'elementor/page_templates/canvas/before_content', function () {
     @media screen and (max-width:782px){body.admin-bar .rs-hd{top:46px}}
     .rs-hd a.rs-hd__skip{position:absolute;top:-80px;inset-inline-start:20px;padding:10px 16px;border-radius:10px;background:#CAFC01;color:#101400;font-weight:600;font-size:15px;text-decoration:none;pointer-events:auto;z-index:3}
     .rs-hd a.rs-hd__skip:focus{top:14px}
+    .rs-skip-target{display:block;height:0;scroll-margin-top:96px;outline:none}
+    .rs-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
     .rs-hd__bar{position:relative;z-index:2;pointer-events:auto;max-width:1240px;height:64px;margin:0 auto;padding:0 11px 0 11px;padding-inline-start:24px;display:flex;align-items:center;gap:22px;border-radius:999px;background:rgba(16,20,0,.62);border:1px solid rgba(255,255,255,.17);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.28);transition:max-width .55s cubic-bezier(.2,.8,.2,1),height .4s,background .4s,border-color .4s,box-shadow .4s}
     .rs-hd.is-stuck .rs-hd__bar{max-width:940px;height:56px;background:rgba(16,20,0,.86);border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 40px rgba(0,0,0,.45)}
     .rs-hd p{margin:0!important;padding:0!important;display:contents}
@@ -348,7 +351,7 @@ add_action( 'elementor/page_templates/canvas/before_content', function () {
     .elementor-location-header{display:none!important}
     @media (max-width:980px){.rs-hd-sp{height:76px}}
   </style>
-  <a class="rs-hd__skip" href="https://ranshtam.com/#content">דלג לתוכן</a>
+  <a class="rs-hd__skip" href="#content">דלג לתוכן</a>
   <div class="rs-hd__bar">
     <a class="rs-hd__logo" href="https://ranshtam.com/" aria-label="רן שטם, לדף הבית"><img class="skip-lazy no-lazyload" data-no-lazy="1" loading="eager" decoding="async" src="https://ranshtam.com/wp-content/uploads/logo_1-rev1-scaled-e1752612693101-768x101.png" alt="RANSHTAM" width="768" height="101"></a>
     <nav class="rs-hd__nav" aria-label="ניווט ראשי"><ul>
@@ -411,7 +414,7 @@ add_action( 'elementor/page_templates/canvas/before_content', function () {
   })();
   </script>
 </div>
-<div class="rs-hd-sp" aria-hidden="true"></div>
+<div class="rs-hd-sp" aria-hidden="true"></div><div id="content" tabindex="-1" class="rs-skip-target"></div>
 RS_HTML_9X;
 }, 5 );
 add_action( 'elementor/page_templates/canvas/after_content', function () {
@@ -560,6 +563,17 @@ RS_HTML_9X;
 	echo "
 ";
 }, 61 );
+/* Accessibility: mark the main content region and fix Elementor loop list semantics. */
+add_action( 'wp_footer', function () {
+	if ( is_admin() || isset( $_GET['elementor-preview'] ) ) {
+		return;
+	}
+	echo <<<'RS_HTML_9X'
+<script nowprocket data-nowprocket="1" id="rs-a11y">(function(){var m=document.querySelector('[role=main]');if(!m){var c=['[data-elementor-type="wp-page"]','.elementor-location-single','.elementor-location-archive','.rs-rm'],i,e;for(i=0;i<c.length;i++){e=document.querySelector(c[i]);if(e){e.setAttribute('role','main');break;}}}[].forEach.call(document.querySelectorAll('.elementor-loop-container[role=list]'),function(l){[].forEach.call(l.children,function(k){if(!k.getAttribute('role'))k.setAttribute('role','listitem');});});})();</script>
+RS_HTML_9X;
+	echo "
+";
+}, 62 );
 add_action( 'elementor/theme/before_do_header', function () {
 	if ( ! rs_global_chrome_skip() ) {
 		ob_start();
@@ -594,6 +608,8 @@ add_action( 'elementor/theme/before_do_header', function () {
     @media screen and (max-width:782px){body.admin-bar .rs-hd{top:46px}}
     .rs-hd a.rs-hd__skip{position:absolute;top:-80px;inset-inline-start:20px;padding:10px 16px;border-radius:10px;background:#CAFC01;color:#101400;font-weight:600;font-size:15px;text-decoration:none;pointer-events:auto;z-index:3}
     .rs-hd a.rs-hd__skip:focus{top:14px}
+    .rs-skip-target{display:block;height:0;scroll-margin-top:96px;outline:none}
+    .rs-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
     .rs-hd__bar{position:relative;z-index:2;pointer-events:auto;max-width:1240px;height:64px;margin:0 auto;padding:0 11px 0 11px;padding-inline-start:24px;display:flex;align-items:center;gap:22px;border-radius:999px;background:rgba(16,20,0,.62);border:1px solid rgba(255,255,255,.17);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.28);transition:max-width .55s cubic-bezier(.2,.8,.2,1),height .4s,background .4s,border-color .4s,box-shadow .4s}
     .rs-hd.is-stuck .rs-hd__bar{max-width:940px;height:56px;background:rgba(16,20,0,.86);border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 40px rgba(0,0,0,.45)}
     .rs-hd p{margin:0!important;padding:0!important;display:contents}
@@ -648,7 +664,7 @@ add_action( 'elementor/theme/before_do_header', function () {
     .elementor-location-header{display:none!important}
     @media (max-width:980px){.rs-hd-sp{height:76px}}
   </style>
-  <a class="rs-hd__skip" href="https://ranshtam.com/#content">דלג לתוכן</a>
+  <a class="rs-hd__skip" href="#content">דלג לתוכן</a>
   <div class="rs-hd__bar">
     <a class="rs-hd__logo" href="https://ranshtam.com/" aria-label="רן שטם, לדף הבית"><img class="skip-lazy no-lazyload" data-no-lazy="1" loading="eager" decoding="async" src="https://ranshtam.com/wp-content/uploads/logo_1-rev1-scaled-e1752612693101-768x101.png" alt="RANSHTAM" width="768" height="101"></a>
     <nav class="rs-hd__nav" aria-label="ניווט ראשי"><ul>
@@ -711,7 +727,7 @@ add_action( 'elementor/theme/before_do_header', function () {
   })();
   </script>
 </div>
-<div class="rs-hd-sp" aria-hidden="true"></div>
+<div class="rs-hd-sp" aria-hidden="true"></div><div id="content" tabindex="-1" class="rs-skip-target"></div>
 RS_HTML_9X;
 }, 5 );
 add_action( 'elementor/theme/before_do_footer', function () {

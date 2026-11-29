@@ -10,9 +10,9 @@ h=open(H+'header.html',encoding='utf8').read()
 def rep(s,a,b,n=1):
     assert s.count(a)==n,(a[:60],s.count(a)); return s.replace(a,b)
 h=rep(h,'<div class="rs-hd" dir="rtl">','<div class="rs-hd rs-hd--g" dir="rtl">')
-h=rep(h,'<a class="rs-hd__skip" href="#services">','<a class="rs-hd__skip" href="#content">')
 h=rep(h,'href="#check" data-s="check"','href="%s#contact" data-s="form"'%ROOT,2)
 h=absol(h)
+h=rep(h,'<a class="rs-hd__skip" href="%s#content">'%ROOT,'<a class="rs-hd__skip" href="#content">')
 h=rep(h,'</style>','''  .rs-hd--g .rs-hd__bar{background:rgba(16,20,0,.93)}
     .rs-hd-sp{height:92px;background:#101400}
     #form,#reviews,#packages,#content{scroll-margin-top:96px}
@@ -21,7 +21,7 @@ h=rep(h,'</style>','''  .rs-hd--g .rs-hd__bar{background:rgba(16,20,0,.93)}
   </style>''')
 h=rep(h,"lastY=window.pageYOffset, raf=0, lock=0, act='';","lastY=window.pageYOffset, raf=0, lock=0, act='', gAct=location.pathname.indexOf('/projects')===0?'projects':'';")
 h=rep(h,"      setAct(cur);\n    }","      if(!cur)cur=gAct;\n      setAct(cur);\n    }")
-h=h.rstrip()+'\n<div class="rs-hd-sp" aria-hidden="true"></div>\n'
+h=h.rstrip()+'\n<div class="rs-hd-sp" aria-hidden="true"></div><div id="content" tabindex="-1" class="rs-skip-target"></div>\n'
 open('g-header.html','w',encoding='utf8').write(h)
 # ---- footer + whatsapp
 f=open(H+'footer.tpl.html',encoding='utf8').read().replace('@@MAIL@@',mail)
@@ -214,6 +214,16 @@ add_action( 'wp_footer', function () {
 RS_HTML_9X;
 	echo "\n";
 }, 61 );
+/* Accessibility: mark the main content region and fix Elementor loop list semantics. */
+add_action( 'wp_footer', function () {
+	if ( is_admin() || isset( $_GET['elementor-preview'] ) ) {
+		return;
+	}
+	echo <<<'RS_HTML_9X'
+<script nowprocket data-nowprocket="1" id="rs-a11y">(function(){var m=document.querySelector('[role=main]');if(!m){var c=['[data-elementor-type="wp-page"]','.elementor-location-single','.elementor-location-archive','.rs-rm'],i,e;for(i=0;i<c.length;i++){e=document.querySelector(c[i]);if(e){e.setAttribute('role','main');break;}}}[].forEach.call(document.querySelectorAll('.elementor-loop-container[role=list]'),function(l){[].forEach.call(l.children,function(k){if(!k.getAttribute('role'))k.setAttribute('role','listitem');});});})();</script>
+RS_HTML_9X;
+	echo "\n";
+}, 62 );
 add_action( 'elementor/theme/before_do_header', function () {
 	if ( ! rs_global_chrome_skip() ) {
 		ob_start();

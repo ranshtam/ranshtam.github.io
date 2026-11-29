@@ -47,3 +47,4 @@ body.single-post .elementor-widget-theme-post-content .rs-toc li{counter-increme
 body.single-post.single-post .elementor-widget-theme-post-content .rs-toc a,body.single-post.single-post .elementor-widget-theme-post-content .rs-toc a:visited{display:flex;gap:12px;padding:8px 0;color:#dfe3d2!important;text-decoration:none!important;border:0!important;background:none!important;font-weight:500}
 body.single-post .elementor-widget-theme-post-content .rs-toc a::before{content:counter(t,decimal-leading-zero);flex:none;color:#CAFC01;font-size:13px;font-weight:700;letter-spacing:.04em;padding-top:3px;direction:ltr}
 body.single-post.single-post .elementor-widget-theme-post-content .rs-toc a:hover{color:#CAFC01!important}
+body.page-id-24531 [data-elementor-type="wp-page"] p a:not([class*="button"]){text-decoration:underline!important;text-underline-offset:3px}

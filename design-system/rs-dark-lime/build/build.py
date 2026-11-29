@@ -5,7 +5,7 @@ def sub1(pat,rep,s,flags=re.S):
     s2,c=re.subn(pat,lambda m:rep,s,count=1,flags=flags); assert c==1,pat; return s2
 # tag
 tag='למקסם את המכירות מהאתר שלך, 24/7'
-s=sub1(r'<p class="rs-hero__tag" aria-label="[^"]*">','<p class="rs-hero__tag" aria-label="%s">'%tag,s)
+s=sub1(r'<p class="rs-hero__tag" aria-label="[^"]*">','<p class="rs-hero__tag"><span class="rs-sr">%s</span>'%tag,s)
 s=sub1(r'<span class="rs-tag__slot" aria-hidden="true">.*?</span></span>','<span class="rs-tag__slot" aria-hidden="true"><span>למקסם את המכירות מהאתר שלך</span></span><span class="rs-247" aria-hidden="true">24/7</span>',s)
 # h1
 i=[0]
@@ -98,7 +98,7 @@ def _grp(txt,cls):
     return ('<span class="%s">%s</span>'%(cls,h)) if cls else h
 s=sub1(r'<p class="rs-hero__sub">.*?</p>','<p class="rs-hero__sub">'+' '.join(_grp(t,c) for t,c in SUBP)+'</p>',s)
 s=sub1(r'\s*<p class="rs-hero__note">.*?</p>','',s)
-s=open('header.html',encoding='utf8').read().rstrip()+'\n'+s.lstrip()
+s=open('header.html',encoding='utf8').read().rstrip()+'\n<div id="content" tabindex="-1" class="rs-skip-target"></div>\n'+s.lstrip()
 s=s.rstrip()+'\n'+open('leak.html',encoding='utf8').read()
 s=s.rstrip()+'\n'+open('audit.html',encoding='utf8').read()
 import subprocess as _sp
@@ -114,6 +114,8 @@ def _collapse(h):
     parts=re.split(r'(<style.*?</style>|<script.*?</script>)',h,flags=re.S)
     for i in range(0,len(parts),2): parts[i]=re.sub(r'>\s*\n\s*<','><',parts[i])
     return ''.join(parts)
+assert s.count('<section class="rs-hero"')==1 and s.count('<footer')==1
+s=s.replace('<section class="rs-hero"','<main class="rs-main"><section class="rs-hero"',1).replace('<footer','</main><footer',1)
 s=_collapse(s)
 s=re.sub(r'\n\s*\n+','\n',s)
 assert '&&' not in s[s.index('<script'):]

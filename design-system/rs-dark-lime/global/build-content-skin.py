@@ -58,6 +58,7 @@ rules += [
     PC + ' .rs-toc a::before{content:counter(t,decimal-leading-zero);flex:none;color:#CAFC01;font-size:13px;font-weight:700;letter-spacing:.04em;padding-top:3px;direction:ltr}',
     'body.single-post.single-post .elementor-widget-theme-post-content .rs-toc a:hover{color:#CAFC01!important}',
 ]
+rules += ['body.page-id-24531 [data-elementor-type="wp-page"] p a:not([class*="button"]){text-decoration:underline!important;text-underline-offset:3px}']
 css = '\n'.join(rules) + '\n'
 open('skin2.css', 'w', encoding='utf8').write(css)
 print('skin2 bytes', len(css))
