@@ -36,7 +36,6 @@
     .rs-leak a.rs-leak__btn:hover{transform:translateY(-2px)}
     .rs-leak__viz{grid-area:viz;justify-self:center;align-self:center;width:100%;max-width:520px}
     .rs-leak__viz canvas{display:block;width:100%;aspect-ratio:520/690;max-height:82vh;margin:0 auto}
-    .rs-leak__viz canvas.is-z{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%);mask-composite:intersect}
     @media (max-width:980px){
       .rs-leak{height:250vh;height:calc(var(--vhp,100vh)*2.5)}
       .rs-leak__pin{height:100vh;height:100svh;height:var(--vhp,100svh);min-height:0}
@@ -213,7 +212,7 @@
       for(k=0;k<3;k++){steps[k].classList.toggle('is-cur',k===cur);steps[k].classList.toggle('is-act',P>.02?k===cur:false);}
       end.classList.toggle('is-on',P>.9);
     }
-    var VH=0,VW=0,DZ=1.45,ZM=false;
+    var VH=0,VW=0;
     function prog(){
       var b=sec.getBoundingClientRect(), vh=VH||window.innerHeight, p;
       p=-b.top/Math.max(1,b.height-vh);
@@ -225,12 +224,8 @@
         for(k=2;k>=0;k--){if(closed(k)<1)cur=k;}
         if(P<.04)cur=3;
         if(cur<3){g=gap(cur);m=(g[0]+g[1])/2;tz=1.8;tx=CX+FL[cur].sd*half(m)*.62;ty=m+6;}
-      } else if(!reduce){
-        for(k=2;k>=0;k--){if(closed(k)<1)cur=k;}
-        if(P<.14)cur=3;
-        if(cur<3){g=gap(cur);m=(g[0]+g[1])/2;tz=DZ;tx=CX+FL[cur].sd*half(m)*.5;ty=m+6;tx=Math.max(LW/2/tz,Math.min(LW-LW/2/tz,tx));ty=Math.max(LH/2/tz,Math.min(LH-LH/2/tz,ty));}
       }
-      e=Math.min(1,dt*3.2); Z+=(tz-Z)*e; KX+=(tx-KX)*e; KY+=(ty-KY)*e; if((Z>1.015)!==ZM){ZM=Z>1.015;cv.classList.toggle('is-z',ZM);}
+      e=Math.min(1,dt*3.2); Z+=(tz-Z)*e; KX+=(tx-KX)*e; KY+=(ty-KY)*e;
     }
     function loop(t){
       raf=0; if(!vis)return; var dt=Math.min(.05,(t-last)/1000||0); last=t;
