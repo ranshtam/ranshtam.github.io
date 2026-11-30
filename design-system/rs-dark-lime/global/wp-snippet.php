@@ -334,7 +334,7 @@ add_action( 'elementor/page_templates/canvas/before_content', function () {
     .rs-b__sec,.rs-audit,.rs-leak,.rs-ct{scroll-margin-top:70px}
     @media (max-width:980px){
       .rs-hd{padding:10px 12px 0}
-      .rs-hd__bar{height:56px;padding:0 7px;padding-inline-start:18px;gap:10px}
+      .rs-hd__bar{height:56px;padding:0 7px;padding-inline-end:18px;gap:10px;flex-direction:row-reverse}
       .rs-hd.is-stuck .rs-hd__bar{height:52px}
       .rs-hd__logo img{height:15px}
       .rs-hd.is-stuck .rs-hd__logo img{height:14px}
@@ -497,7 +497,7 @@ add_action( 'elementor/page_templates/canvas/after_content', function () {
     var bub=w.querySelector('.rs-waf__bub'), x=w.querySelector('.rs-waf__x'), seen=false;
     try{seen=sessionStorage.getItem('rsWafSeen')==='1';}catch(e){}
     function close(){bub.classList.remove('is-on');try{sessionStorage.setItem('rsWafSeen','1');}catch(e){}}
-    if(!seen){setTimeout(function(){if(!w.classList.contains('is-off'))bub.classList.add('is-on');setTimeout(close,9000);},6000);}
+    if(!seen){setTimeout(function(){if(!w.classList.contains('is-off'))bub.classList.add('is-on');setTimeout(close,9000);var mq=window.matchMedia?window.matchMedia('(max-width:980px)').matches:false;if(mq){var y0=window.pageYOffset,sc=function(){if(Math.abs(window.pageYOffset-y0)>250){close();window.removeEventListener('scroll',sc);}};window.addEventListener('scroll',sc,{passive:true});}},6000);}
     x.addEventListener('click',close);
     /* Small screens: step aside while a form is on screen, so the button never covers a field. */
     if('IntersectionObserver' in window){
@@ -530,7 +530,7 @@ add_action( 'elementor/theme/before_do_footer', function () {
 	}
 	if ( is_page( 25949 ) ) {
 		echo <<<'RS_HTML_9X'
-<div class="rs-rel" dir="rtl"><div class="rs-rel__in"><h2 class="rs-rel__h">כדאי לקרוא</h2><div class="rs-rel__g"><a class="rs-rel__c" href="https://ranshtam.com/%d7%90%d7%99%d7%9a-%d7%9c%d7%a9%d7%a4%d7%a8-%d7%94%d7%9e%d7%a8%d7%95%d7%aa-%d7%9c%d7%90%d7%aa%d7%a8%d7%99-%d7%90%d7%99%d7%a7%d7%95%d7%9e%d7%a8%d7%a1-%d7%9e%d7%93%d7%a8%d7%99%d7%9a-%d7%9e%d7%a2%d7%a9/"><span>איך לשפר המרות בחנות ווקומרס: מדריך מעשי לחנויות בישראל</span><span class="rs-rel__m">לקריאת המאמר<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="rs-rel__c" href="https://ranshtam.com/5-%d7%98%d7%99%d7%a4%d7%99%d7%9d-%d7%9c%d7%99%d7%a6%d7%99%d7%a8%d7%aa-%d7%97%d7%95%d7%95%d7%99%d7%aa-ux-ui-%d7%9e%d7%95%d7%a9%d7%9c%d7%9e%d7%aa-%d7%9c%d7%a2%d7%99%d7%a6%d7%95%d7%91-%d7%90%d7%aa%d7%a8/"><span>UX/UI לאתרים: 10 עקרונות מעשיים לאתר שנוח להשתמש בו</span><span class="rs-rel__m">לקריאת המאמר<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="rs-rel__c" href="https://ranshtam.com/%d7%94%d7%9e%d7%93%d7%a8%d7%99%d7%9a-%d7%94%d7%9e%d7%9c%d7%90-%d7%9c%d7%91%d7%a0%d7%99%d7%99%d7%aa-%d7%90%d7%aa%d7%a8%d7%99%d7%9d-%d7%9e%d7%a7%d7%a6%d7%95%d7%a2%d7%99%d7%99%d7%9d-%d7%9c%d7%a6%d7%9e/"><span>איך בונים אתר לעסק ב-2026, המדריך המעשי</span><span class="rs-rel__m">לקריאת המאמר<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div></div>
+<div class="rs-rel" dir="rtl"><div class="rs-rel__in"><h2 class="rs-rel__h">כדאי לקרוא</h2><div class="rs-rel__g"><a class="rs-rel__c" href="https://ranshtam.com/woocommerce-vs-shopify/"><span>ווקומרס או שופיפיי, מה נכון לחנות שלכם ב-2026</span><span class="rs-rel__m">לקריאת המאמר<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="rs-rel__c" href="https://ranshtam.com/%d7%90%d7%99%d7%9a-%d7%9c%d7%a9%d7%a4%d7%a8-%d7%94%d7%9e%d7%a8%d7%95%d7%aa-%d7%9c%d7%90%d7%aa%d7%a8%d7%99-%d7%90%d7%99%d7%a7%d7%95%d7%9e%d7%a8%d7%a1-%d7%9e%d7%93%d7%a8%d7%99%d7%9a-%d7%9e%d7%a2%d7%a9/"><span>איך לשפר המרות בחנות ווקומרס: מדריך מעשי לחנויות בישראל</span><span class="rs-rel__m">לקריאת המאמר<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="rs-rel__c" href="https://ranshtam.com/%d7%94%d7%9e%d7%93%d7%a8%d7%99%d7%9a-%d7%94%d7%9e%d7%9c%d7%90-%d7%9c%d7%91%d7%a0%d7%99%d7%99%d7%aa-%d7%90%d7%aa%d7%a8%d7%99%d7%9d-%d7%9e%d7%a7%d7%a6%d7%95%d7%a2%d7%99%d7%99%d7%9d-%d7%9c%d7%a6%d7%9e/"><span>איך בונים אתר לעסק ב-2026, המדריך המעשי</span><span class="rs-rel__m">לקריאת המאמר<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div></div>
 RS_HTML_9X;
 	}
 	if ( is_page( 25384 ) ) {
@@ -647,7 +647,7 @@ add_action( 'elementor/theme/before_do_header', function () {
     .rs-b__sec,.rs-audit,.rs-leak,.rs-ct{scroll-margin-top:70px}
     @media (max-width:980px){
       .rs-hd{padding:10px 12px 0}
-      .rs-hd__bar{height:56px;padding:0 7px;padding-inline-start:18px;gap:10px}
+      .rs-hd__bar{height:56px;padding:0 7px;padding-inline-end:18px;gap:10px;flex-direction:row-reverse}
       .rs-hd.is-stuck .rs-hd__bar{height:52px}
       .rs-hd__logo img{height:15px}
       .rs-hd.is-stuck .rs-hd__logo img{height:14px}
@@ -981,6 +981,12 @@ add_action( 'elementor/theme/before_do_footer', function () {
     .rs-ct__in{position:relative;max-width:1240px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px;align-items:center}
     .rs-ct__txt{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
     .rs-ct.is-in .rs-ct__txt{opacity:1;transform:none}
+    .rs-ct__q{margin:28px 0 0;padding:18px 20px;max-width:460px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-inline-start:3px solid #CAFC01}
+    .rs-ct__qs{display:flex;gap:3px;color:#CAFC01}
+    .rs-ct__qs svg{width:15px;height:15px}
+    .rs-ct .rs-ct__q blockquote{margin:10px 0 0;padding:0;border:0}
+    .rs-ct .rs-ct__q blockquote p{margin:0;font-size:15.5px;line-height:1.65;color:#dfe3d2}
+    .rs-ct .rs-ct__q figcaption{margin-top:10px;font-size:13.5px;font-weight:600;color:#9aa08a}
     .rs-ct .rs-ct__k{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;letter-spacing:.03em;color:#CAFC01;margin:0 0 18px}
     .rs-ct .rs-ct__k::before{content:"";width:7px;height:7px;border-radius:50%;background:#CAFC01;box-shadow:0 0 0 4px rgba(202,252,1,.18)}
     .rs-ct h2.rs-ct__h{font-family:var(--nos);font-weight:900;font-size:clamp(30px,3.6vw,52px);line-height:1.1;color:#fff;margin:0;padding:0}
@@ -1097,6 +1103,8 @@ add_action( 'elementor/theme/before_do_footer', function () {
       .rs-ct__pts li i{width:16px;height:16px;border-radius:5px;box-shadow:none}
       .rs-ct__pts li i svg{width:10px;height:10px}
       .rs-ct__txt>.rs-ct__alt{display:none}
+      .rs-ct__q{margin:20px auto 0;text-align:start;padding:16px 16px}
+      .rs-ct .rs-ct__q blockquote p{font-size:14.5px}
       .rs-ct__alt--m{display:flex!important;justify-content:center;gap:8px 16px;margin-top:6px;padding-top:18px;font-size:14px}
       .rs-ct__body{padding:28px 18px 24px;border-radius:21px}
       .rs-ct__card{border-radius:22px}
@@ -1122,6 +1130,7 @@ add_action( 'elementor/theme/before_do_footer', function () {
         <li><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>בלי התחייבות</li>
         <li><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>המידע נשאר חסוי</li>
       </ul>
+      <figure class="rs-ct__q"><div class="rs-ct__qs" role="img" aria-label="5 כוכבים"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg></div><blockquote><p>רן מקצועי, זמין ויורד לפרטים הקטנים. החנות יצאה מדויקת, נוחה לשימוש ונראית ברמה גבוהה. הרגשנו שיש מישהו שחושב גם על העיצוב וגם על המכירות.</p></blockquote><figcaption>Tom Fabian, ביקורת בגוגל</figcaption></figure>
       <div class="rs-ct__alt"><span>מעדיפים לדבר ישר?</span><a href="https://wa.me/972527460037" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>שיחה בוואטסאפ</a><a href="tel:0527460037" dir="ltr">052-7460037</a></div>
     </div>
     <div class="rs-ct__stage"><div class="rs-ct__card"><div class="rs-ct__body">
@@ -1279,7 +1288,7 @@ add_action( 'elementor/theme/after_do_footer', function () {
     var bub=w.querySelector('.rs-waf__bub'), x=w.querySelector('.rs-waf__x'), seen=false;
     try{seen=sessionStorage.getItem('rsWafSeen')==='1';}catch(e){}
     function close(){bub.classList.remove('is-on');try{sessionStorage.setItem('rsWafSeen','1');}catch(e){}}
-    if(!seen){setTimeout(function(){if(!w.classList.contains('is-off'))bub.classList.add('is-on');setTimeout(close,9000);},6000);}
+    if(!seen){setTimeout(function(){if(!w.classList.contains('is-off'))bub.classList.add('is-on');setTimeout(close,9000);var mq=window.matchMedia?window.matchMedia('(max-width:980px)').matches:false;if(mq){var y0=window.pageYOffset,sc=function(){if(Math.abs(window.pageYOffset-y0)>250){close();window.removeEventListener('scroll',sc);}};window.addEventListener('scroll',sc,{passive:true});}},6000);}
     x.addEventListener('click',close);
     /* Small screens: step aside while a form is on screen, so the button never covers a field. */
     if('IntersectionObserver' in window){
@@ -1292,3 +1301,27 @@ add_action( 'elementor/theme/after_do_footer', function () {
 </div>
 RS_HTML_9X;
 }, 50 );
+/* rs-stores-first: on the portfolio archive, WooCommerce stores come first, then everything else, newest first inside each group. */
+add_action( 'pre_get_posts', function ( $q ) {
+	if ( is_admin() || ! is_post_type_archive( 'projects' ) ) {
+		return;
+	}
+	$pt = $q->get( 'post_type' );
+	if ( 'projects' === $pt || ( is_array( $pt ) && in_array( 'projects', $pt, true ) ) ) {
+		$q->set( 'rs_stores_first', 1 );
+	}
+} );
+add_filter( 'posts_clauses', function ( $c, $q ) {
+	if ( ! $q->get( 'rs_stores_first' ) ) {
+		return $c;
+	}
+	$t = get_term_by( 'slug', 'woocommerce', 'websitetype' );
+	if ( ! $t ) {
+		return $c;
+	}
+	global $wpdb;
+	$tt = (int) $t->term_taxonomy_id;
+	$first = "(EXISTS(SELECT 1 FROM {$wpdb->term_relationships} rs_tr WHERE rs_tr.object_id = {$wpdb->posts}.ID AND rs_tr.term_taxonomy_id = {$tt})) DESC";
+	$c['orderby'] = $first . ', ' . ( $c['orderby'] ? $c['orderby'] : "{$wpdb->posts}.post_date DESC" );
+	return $c;
+}, 10, 2 );
