@@ -178,7 +178,7 @@ add_action( 'elementor/theme/before_do_footer', function () {
 	}
 	if ( is_page( 25949 ) ) {
 		echo <<<'RS_HTML_9X'
-<div class="rs-rel" dir="rtl"><div class="rs-rel__in"><h2 class="rs-rel__h">כדאי לקרוא</h2><div class="rs-rel__g"><a class="rs-rel__c" href="https://ranshtam.com/%d7%90%d7%99%d7%9a-%d7%9c%d7%a9%d7%a4%d7%a8-%d7%94%d7%9e%d7%a8%d7%95%d7%aa-%d7%9c%d7%90%d7%aa%d7%a8%d7%99-%d7%90%d7%99%d7%a7%d7%95%d7%9e%d7%a8%d7%a1-%d7%9e%d7%93%d7%a8%d7%99%d7%9a-%d7%9e%d7%a2%d7%a9/"><span>איך לשפר המרות בחנות ווקומרס: מדריך מעשי לחנויות בישראל</span><span class="rs-rel__m">לקריאת המאמר<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="rs-rel__c" href="https://ranshtam.com/5-%d7%98%d7%99%d7%a4%d7%99%d7%9d-%d7%9c%d7%99%d7%a6%d7%99%d7%a8%d7%aa-%d7%97%d7%95%d7%95%d7%99%d7%aa-ux-ui-%d7%9e%d7%95%d7%a9%d7%9c%d7%9e%d7%aa-%d7%9c%d7%a2%d7%99%d7%a6%d7%95%d7%91-%d7%90%d7%aa%d7%a8/"><span>UX/UI לאתרים: 10 עקרונות מעשיים לאתר שנוח להשתמש בו</span><span class="rs-rel__m">לקריאת המאמר<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="rs-rel__c" href="https://ranshtam.com/%d7%94%d7%9e%d7%93%d7%a8%d7%99%d7%9a-%d7%94%d7%9e%d7%9c%d7%90-%d7%9c%d7%91%d7%a0%d7%99%d7%99%d7%aa-%d7%90%d7%aa%d7%a8%d7%99%d7%9d-%d7%9e%d7%a7%d7%a6%d7%95%d7%a2%d7%99%d7%99%d7%9d-%d7%9c%d7%a6%d7%9e/"><span>איך בונים אתר לעסק ב-2026, המדריך המעשי</span><span class="rs-rel__m">לקריאת המאמר<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div></div>
+<div class="rs-rel" dir="rtl"><div class="rs-rel__in"><h2 class="rs-rel__h">כדאי לקרוא</h2><div class="rs-rel__g"><a class="rs-rel__c" href="https://ranshtam.com/woocommerce-vs-shopify/"><span>ווקומרס או שופיפיי, מה נכון לחנות שלכם ב-2026</span><span class="rs-rel__m">לקריאת המאמר<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="rs-rel__c" href="https://ranshtam.com/%d7%90%d7%99%d7%9a-%d7%9c%d7%a9%d7%a4%d7%a8-%d7%94%d7%9e%d7%a8%d7%95%d7%aa-%d7%9c%d7%90%d7%aa%d7%a8%d7%99-%d7%90%d7%99%d7%a7%d7%95%d7%9e%d7%a8%d7%a1-%d7%9e%d7%93%d7%a8%d7%99%d7%9a-%d7%9e%d7%a2%d7%a9/"><span>איך לשפר המרות בחנות ווקומרס: מדריך מעשי לחנויות בישראל</span><span class="rs-rel__m">לקריאת המאמר<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="rs-rel__c" href="https://ranshtam.com/%d7%94%d7%9e%d7%93%d7%a8%d7%99%d7%9a-%d7%94%d7%9e%d7%9c%d7%90-%d7%9c%d7%91%d7%a0%d7%99%d7%99%d7%aa-%d7%90%d7%aa%d7%a8%d7%99%d7%9d-%d7%9e%d7%a7%d7%a6%d7%95%d7%a2%d7%99%d7%99%d7%9d-%d7%9c%d7%a6%d7%9e/"><span>איך בונים אתר לעסק ב-2026, המדריך המעשי</span><span class="rs-rel__m">לקריאת המאמר<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div></div>
 RS_HTML_9X;
 	}
 	if ( is_page( 25384 ) ) {
@@ -276,5 +276,29 @@ add_action( 'elementor/theme/after_do_footer', function () {
 @@FOOTER@@
 RS_HTML_9X;
 }, 50 );
+/* rs-stores-first: on the portfolio archive, WooCommerce stores come first, then everything else, newest first inside each group. */
+add_action( 'pre_get_posts', function ( $q ) {
+	if ( is_admin() || ! is_post_type_archive( 'projects' ) ) {
+		return;
+	}
+	$pt = $q->get( 'post_type' );
+	if ( 'projects' === $pt || ( is_array( $pt ) && in_array( 'projects', $pt, true ) ) ) {
+		$q->set( 'rs_stores_first', 1 );
+	}
+} );
+add_filter( 'posts_clauses', function ( $c, $q ) {
+	if ( ! $q->get( 'rs_stores_first' ) ) {
+		return $c;
+	}
+	$t = get_term_by( 'slug', 'woocommerce', 'websitetype' );
+	if ( ! $t ) {
+		return $c;
+	}
+	global $wpdb;
+	$tt = (int) $t->term_taxonomy_id;
+	$first = "(EXISTS(SELECT 1 FROM {$wpdb->term_relationships} rs_tr WHERE rs_tr.object_id = {$wpdb->posts}.ID AND rs_tr.term_taxonomy_id = {$tt})) DESC";
+	$c['orderby'] = $first . ', ' . ( $c['orderby'] ? $c['orderby'] : "{$wpdb->posts}.post_date DESC" );
+	return $c;
+}, 10, 2 );
 '''.replace('@@WOOEXTRA@@',open('../woo/extra.html',encoding='utf8').read().rstrip()).replace('@@SKIN2@@',open('../skin/skin2.css',encoding='utf8').read().rstrip()).replace('@@SKIN@@',open('../skin/skin.css',encoding='utf8').read().rstrip()).replace('@@CONTACT@@',open('g-contact.html',encoding='utf8').read().rstrip()).replace('@@HEADER@@',open('g-header.html',encoding='utf8').read().rstrip()).replace('@@FOOTER@@',open('g-footer.html',encoding='utf8').read().rstrip())
 open('snippet.php','w',encoding='utf8').write(php); print('snippet',len(php))
