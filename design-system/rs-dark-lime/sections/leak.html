@@ -41,6 +41,7 @@
       .rs-leak__pin{height:100vh;height:100svh;height:var(--vhp,100svh);min-height:0}
       .rs-leak__pin::before{left:50%;width:520px;height:520px;transform:translate(-50%,-50%)}
       .rs-leak__in{height:100%;padding:18px 16px 16px;display:flex;flex-direction:column;justify-content:center;gap:10px;text-align:center}
+      .rs-leak__head{align-self:stretch}
       .rs-leak .rs-leak__kicker{font-size:12.5px;margin-bottom:6px}
       .rs-leak h2.rs-leak__h{font-size:clamp(21px,6.2vw,28px)}
       .rs-leak__viz{flex:0 1 auto;min-height:0;max-width:none;display:flex;justify-content:center}
@@ -224,7 +225,7 @@
       if(window.innerWidth<=980){
         for(k=2;k>=0;k--){if(closed(k)<1)cur=k;}
         if(P<.04)cur=3;
-        if(cur<3){g=gap(cur);m=(g[0]+g[1])/2;tz=1.8;tx=CX+FL[cur].sd*half(m)*.62;ty=m+6;}
+        if(cur<3){g=gap(cur);m=(g[0]+g[1])/2;tz=window.innerWidth>=700?1.35:1.8;tx=CX+FL[cur].sd*half(m)*.62;ty=m+6;}
       }
       e=Math.min(1,dt*3.2); Z+=(tz-Z)*e; KX+=(tx-KX)*e; KY+=(ty-KY)*e; if((Z>1.03)!==ZM){ZM=Z>1.03;cv.classList.toggle('is-z',ZM);}
     }

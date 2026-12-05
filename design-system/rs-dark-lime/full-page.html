@@ -364,6 +364,7 @@
       .rs-leak__pin{height:100vh;height:100svh;height:var(--vhp,100svh);min-height:0}
       .rs-leak__pin::before{left:50%;width:520px;height:520px;transform:translate(-50%,-50%)}
       .rs-leak__in{height:100%;padding:18px 16px 16px;display:flex;flex-direction:column;justify-content:center;gap:10px;text-align:center}
+      .rs-leak__head{align-self:stretch}
       .rs-leak .rs-leak__kicker{font-size:12.5px;margin-bottom:6px}
       .rs-leak h2.rs-leak__h{font-size:clamp(21px,6.2vw,28px)}
       .rs-leak__viz{flex:0 1 auto;min-height:0;max-width:none;display:flex;justify-content:center}
@@ -538,7 +539,7 @@
       if(window.innerWidth<=980){
         for(k=2;k>=0;k--){if(closed(k)<1)cur=k;}
         if(P<.04)cur=3;
-        if(cur<3){g=gap(cur);m=(g[0]+g[1])/2;tz=1.8;tx=CX+FL[cur].sd*half(m)*.62;ty=m+6;}
+        if(cur<3){g=gap(cur);m=(g[0]+g[1])/2;tz=window.innerWidth>=700?1.35:1.8;tx=CX+FL[cur].sd*half(m)*.62;ty=m+6;}
       }
       e=Math.min(1,dt*3.2); Z+=(tz-Z)*e; KX+=(tx-KX)*e; KY+=(ty-KY)*e; if((Z>1.03)!==ZM){ZM=Z>1.03;cv.classList.toggle('is-z',ZM);}
     }
@@ -769,6 +770,8 @@
     .rs-tools li{padding:8px 15px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#dfe3d2;font-size:13.5px;font-weight:500;direction:ltr;transition:border-color .25s,color .25s,transform .25s}
     .rs-tools li:hover{border-color:rgba(202,252,1,.55);color:#CAFC01;transform:translateY(-2px)}
     .rs-b .rs-about p.rs-about__hi{font-size:19px;color:#fff;font-weight:600;margin-top:22px}
+    @media (min-width:700px) and (max-width:980px){.rs-b .rs-svcs{grid-template-columns:1fr 1fr}.rs-b .rs-svcs .rs-svc{padding:30px 22px 26px}}
+    @media (min-width:981px) and (max-width:1240px){.rs-jr{column-gap:12px;padding-inline-end:122px}.rs-jst__c{padding:20px 16px}.rs-b .rs-jst h3{font-size:17px}.rs-b .rs-jst p{font-size:14.5px}.rs-jst__n{font-size:48px}}
     @media (max-width:980px){
       .rs-b__sec{padding:64px 0}
       .rs-b__in{padding:0 16px}
